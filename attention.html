@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>注意力反应测试</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui, sans-serif;}
+body{background:#f9f7f3;color:#2b2b2b;padding:20px;max-width:760px;margin:0 auto;}
+.container{width:100%;}
+.progress-wrap{width:100%;height:8px;background:#e4e2dd;border-radius:999;margin-bottom:20px;overflow:hidden;}
+.progress-bar{height:100%;background:#73a894;width:0%;transition:width 0.25s;}
+.step{display:none;}
+.step.active{display:block;}
+.module-card{background:#fff;border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 2px 10px #00000008;}
+.module-title{font-size:16px;font-weight:600;margin-bottom:16px;color:#447c6a;}
+.question{margin-bottom:20px;}
+.question p{margin-bottom:10px;font-weight:500;line-height:1.5;}
+.option-group{display:flex;gap:8px;flex-wrap:wrap;}
+.option{padding:10px 16px;border:1px solid #d8d6d0;border-radius:10px;cursor:pointer;user-select:none;background:#faf9f7;transition:0.15s;}
+.option:hover{background:#f0ede7;}
+.option.selected{background:#73a894;color:#fff;border-color:#73a894;}
+.slider-wrap{margin:10px 0;}
+#stressValue{font-weight:bold;color:#73a894;}
+.btn-group{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;}
+button{padding:10px 18px;border:none;border-radius:10px;background:#568e7b;color:#fff;cursor:pointer;font-size:15px;transition:0.15s;}
+button:disabled{background:#b8c7c1;cursor:not-allowed;}
+button.secondary{background:#e4e2dd;color:#333;}
+#testBox{width:100%;height:240px;background:#b9b9b9;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;margin:20px 0;user-select:none;}
+.info-text{margin:8px 0;color:#555;}
+.result-block{margin-top:16px;padding:16px;background:#f0f7f4;border-radius:12px;}
+.relax-tip{text-align:center;padding:30px 10px;}
+.relax-circle{width:140px;height:140px;margin:20px auto;border-radius:50%;background:#c8ddd4;animation:breathe 4s ease-in-out infinite;}
+@keyframes breathe{0%,100%{transform:scale(0.85);opacity:0.6;}50%{transform:scale(1.05);opacity:1;}}
+.finish-wrap{text-align:center;padding:30px 10px;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div id="m1" class="step active">
+    <div class="module-card">
+      <div class="module-title">📋 第一部分｜基础信息调查</div>
+      <div class="question" data-q="grade">
+        <p>1. 你的年级？</p>
+        <div class="option-group">
+          <div class="option" data-val="初中">初中</div>
+          <div class="option" data-val="高一">高一</div>
+          <div class="option" data-val="高二">高二</div>
+          <div class="option" data-val="高三">高三</div>
+        </div>
+      </div>
+      <div class="question" data-q="floor">
+        <p>2. 所在楼层？</p>
+        <div class="option-group">
+          <div class="option" data-val="1">1</div>
+          <div class="option" data-val="2">2</div>
+          <div class="option" data-val="3">3</div>
+          <div class="option" data-val="4">4</div>
+          <div class="option" data-val="5">5</div>
+          <div class="option" data-val="6">6</div>
+        </div>
+      </div>
+      <div class="question" data-q="seat">
+        <p>3. 座位位置？</p>
+        <div class="option-group">
+          <div class="option" data-val="靠窗">靠窗</div>
+          <div class="option" data-val="靠走廊">靠走廊</div>
+        </div>
+      </div>
+      <div class="question" data-q="gender">
+        <p>4. 性别？</p>
+        <div class="option-group">
+          <div class="option" data-val="男">男</div>
+          <div class="option" data-val="女">女</div>
+        </div>
+      </div>
+      <div class="question" data-q="ageRange">
+        <p>5. 年龄段？</p>
+        <div class="option-group">
+          <div class="option" data-val="6-12">6–12</div>
+          <div class="option" data-val="12-15">12–15</div>
+          <div class="option" data-val="15-18">15–18</div>
+          <div class="option" data-val="18-25">18–25</div>
+          <div class="option" data-val="25-35">25–35</div>
+          <div class="option" data-val="35-45">35–45</div>
+          <div class="option" data-val="45-55">45–55</div>
+          <div class="option" data-val="55-65">55–65</div>
+          <div class="option" data-val="65+">65+</div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button id="toM2">下一步</button>
+    </div>
+  </div>
+
+  <div id="m2" class="step">
+    <div class="module-card">
+      <div class="module-title">💭 第二部分｜学业压力状态</div>
+      <div class="question" data-q="examFuture">
+        <p>6. 未来10天内是否有重要考试/竞赛？</p>
+        <div class="option-group">
+          <div class="option" data-val="有">有</div>
+          <div class="option" data-val="无">无</div>
+          <div class="option" data-val="不确定">不确定</div>
+        </div>
+      </div>
+      <div class="question" data-q="examPast">
+        <p>7. 过去10天内是否刚结束重要考试/竞赛？</p>
+        <div class="option-group">
+          <div class="option" data-val="是">是</div>
+          <div class="option" data-val="否">否</div>
+        </div>
+      </div>
+      <div class="question" data-q="stress">
+        <p>8. 当下学业压力（1=放松，10=极度焦虑）：<span id="stressValue">5</span></p>
+        <div class="slider-wrap">
+          <input type="range" min="1" max="10" value="5" id="stressSlider">
+        </div>
+      </div>
+      <div class="question" data-q="state">
+        <p>9. 当前整体状态？</p>
+        <div class="option-group">
+          <div class="option" data-val="备考冲刺">备考冲刺</div>
+          <div class="option" data-val="日常上课">日常上课</div>
+          <div class="option" data-val="考后放松">考后放松</div>
+          <div class="option" data-val="其他">其他</div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="secondary" id="backM1">上一步</button>
+      <button id="toM3">下一步</button>
+    </div>
+  </div>
+
+  <div id="m3" class="step">
+    <div class="module-card">
+      <div class="module-title">🌤️ 第三部分｜环境与气温情况</div>
+      <div class="question" data-q="tempNow">
+        <p>10. 你所在区域当前大致气温？</p>
+        <div class="option-group">
+          <div class="option" data-val="0-10">0–10℃</div>
+          <div class="option" data-val="10-20">10–20℃</div>
+          <div class="option" data-val="20-30">20–30℃</div>
+          <div class="option" data-val="30plus">30℃以上</div>
+        </div>
+      </div>
+      <div class="question" data-q="tempTrend">
+        <p>11. 近期本地气温变化趋势？</p>
+        <div class="option-group">
+          <div class="option" data-val="stable">基本不变</div>
+          <div class="option" data-val="decrease">逐渐降低</div>
+          <div class="option" data-val="increase">逐渐升高</div>
+        </div>
+      </div>
+      <div class="question" data-q="stayTime">
+        <p>12. 在该环境停留多久？</p>
+        <div class="option-group">
+          <div class="option" data-val="<30">＜30分钟</div>
+          <div class="option" data-val="30-90">30–90分钟</div>
+          <div class="option" data-val=">90">＞90分钟</div>
+        </div>
+      </div>
+      <div class="question" data-q="window">
+        <p>13. 门窗状态？</p>
+        <div class="option-group">
+          <div class="option" data-val="全关">全关</div>
+          <div class="option" data-val="半开">半开</div>
+          <div class="option" data-val="全开">全开</div>
+        </div>
+      </div>
+      <div class="question" data-q="envFeel">
+        <p>14. 主观环境感受？</p>
+        <div class="option-group">
+          <div class="option" data-val="闷热缺氧">闷热缺氧</div>
+          <div class="option" data-val="微闷">微闷</div>
+          <div class="option" data-val="舒适通风">舒适通风</div>
+          <div class="option" data-val="太冷">太冷</div>
+        </div>
+      </div>
+      <div class="question" data-q="dizzy">
+        <p>15. 是否犯困、头晕？</p>
+        <div class="option-group">
+          <div class="option" data-val="无">无</div>
+          <div class="option" data-val="轻微">轻微</div>
+          <div class="option" data-val="明显">明显</div>
+        </div>
+      </div>
+      <div class="question" data-q="sport">
+        <p>16. 过去两小时是否剧烈运动？</p>
+        <div class="option-group">
+          <div class="option" data-val="是">是</div>
+          <div class="option" data-val="否">否</div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="secondary" id="backM2">上一步</button>
+      <button id="toM4">下一步</button>
+    </div>
+  </div>
+
+  <div id="m4" class="step">
+    <div class="module-card">
+      <div class="module-title">🔋 第四部分｜即时身体状态</div>
+      <div class="question" data-q="drink">
+        <p>17. 测试前一小时是否饮用咖啡/茶/功能饮料？</p>
+        <div class="option-group">
+          <div class="option" data-val="是">是</div>
+          <div class="option" data-val="否">否</div>
+        </div>
+      </div>
+      <div class="question" data-q="sleep">
+        <p>18. 昨晚睡眠时长？</p>
+        <div class="option-group">
+          <div class="option" data-val="<5">＜5h</div>
+          <div class="option" data-val="5-7">5–7h</div>
+          <div class="option" data-val=">7">＞7h</div>
+        </div>
+      </div>
+      <div class="question" data-q="preAct">
+        <p>19. 测试前在做什么？</p>
+        <div class="option-group">
+          <div class="option" data-val="玩手机/高强度用脑">玩手机/高强度用脑</div>
+          <div class="option" data-val="还好吧">还好吧</div>
+          <div class="option" data-val="正在休息">正在休息</div>
+        </div>
+      </div>
+      <div class="question" data-q="vision">
+        <p>20. 当前视力与注意力状态？</p>
+        <div class="option-group">
+          <div class="option" data-val="正常">正常</div>
+          <div class="option" data-val="疲劳">疲劳</div>
+          <div class="option" data-val="未佩戴矫正">未佩戴矫正</div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="secondary" id="backM3">上一步</button>
+      <button id="toRelax">进入放松环节</button>
+    </div>
+  </div>
+
+  <div id="relaxPage" class="step">
+    <div class="module-card relax-tip">
+      <div class="module-title">🌿 先放松一小会儿</div>
+      <p>跟着圆圈呼吸，慢慢吸气、缓缓呼气，准备好了再开始反应测试</p>
+      <div class="relax-circle"></div>
+    </div>
+    <div class="btn-group">
+      <button class="secondary" id="backM4">上一步</button>
+      <button id="toTest">开始反应测试</button>
+    </div>
+  </div>
+
+  <div id="testStep" class="step">
+    <div class="module-card">
+      <div class="module-title">⚡ 反应力测试</div>
+      <div id="testBox">点击下方按钮开始一轮</div>
+      <div class="info-text">已完成次数：<span id="countText">0</span> / 5</div>
+      <div class="info-text">历次结果：<span id="listText"></span></div>
+      <button id="startTestBtn">开始一轮</button>
+
+      <div class="result-block" id="resultBlock" style="display:none;">
+        <p>五次平均反应时间：<span id="avgText"></span> ms</p>
+        <div class="question" data-q="interfere">
+          <p>21. 测试时是否受到外界干扰？</p>
+          <div class="option-group">
+            <div class="option" data-val="是">是</div>
+            <div class="option" data-val="否">否</div>
+          </div>
+        </div>
+        <div class="question" data-q="perform">
+          <p>22. 你认为本次发挥？</p>
+          <div class="option-group">
+            <div class="option" data-val="正常">正常</div>
+            <div class="option" data-val="比平时快">比平时快</div>
+            <div class="option" data-val="比平时慢">比平时慢</div>
+          </div>
+        </div>
+        <button id="submitBtn" disabled>提交全部数据</button>
+        <button id="copyBtn">复制结果</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="finishStep" class="step">
+    <div class="module-card finish-wrap">
+      <div class="module-title">🎉 感谢你的参与！</div>
+      <p>你的数据对我们的研究很有帮助，辛苦啦～</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const SUBMIT_URL = "";
+const surveyData = {};
+let reactionRecords = [];
+let reactionTimer = null;
+let state = "idle"; // idle / waiting / go
+const steps = ["m1","m2","m3","m4","relaxPage","testStep","finishStep"];
+let currentStepIndex = 0;
+
+function goTo(index){
+  document.querySelectorAll(".step").forEach(s=>s.classList.remove("active"));
+  document.getElementById(steps[index]).classList.add("active");
+  currentStepIndex = index;
+  updateProgress();
+}
+
+function updateProgress(){
+  const filled = Object.keys(surveyData).length;
+  const total = 22;
+  const pct = Math.min(100, filled / total * 100);
+  document.getElementById("progressBar").style.width = pct + "%";
+}
+
+document.querySelectorAll(".option").forEach(opt=>{
+  opt.onclick = ()=>{
+    const qWrap = opt.closest(".question");
+    const key = qWrap.dataset.q;
+    qWrap.querySelectorAll(".option").forEach(o=>o.classList.remove("selected"));
+    opt.classList.add("selected");
+    surveyData[key] = opt.dataset.val;
+    checkSubmitEnable();
+    updateProgress();
+  }
+})
+
+const slider = document.getElementById("stressSlider");
+slider.oninput = ()=>{
+  surveyData.stress = slider.value;
+  document.getElementById("stressValue").innerText = slider.value;
+  updateProgress();
+}
+
+function checkSubmitEnable(){
+  const submitBtn = document.getElementById("submitBtn");
+  submitBtn.disabled = !(surveyData.interfere && surveyData.perform);
+}
+
+document.getElementById("toM2").onclick = ()=>goTo(1);
+document.getElementById("backM1").onclick = ()=>goTo(0);
+document.getElementById("toM3").onclick = ()=>goTo(2);
+document.getElementById("backM2").onclick = ()=>goTo(1);
+document.getElementById("toM4").onclick = ()=>goTo(3);
+document.getElementById("backM3").onclick = ()=>goTo(2);
+document.getElementById("toRelax").onclick = ()=>goTo(4);
+document.getElementById("backM4").onclick = ()=>goTo(3);
+document.getElementById("toTest").onclick = ()=>goTo(5);
+
+const box = document.getElementById("testBox");
+const startBtn = document.getElementById("startTestBtn");
+const countText = document.getElementById("countText");
+const listText = document.getElementById("listText");
+const resultBlock = document.getElementById("resultBlock");
+const avgText = document.getElementById("avgText");
+let reactionStart = 0;
+
+function resetRound(){
+  clearTimeout(reactionTimer);
+  state = "idle";
+}
+
+startBtn.onclick = ()=>{
+  if(state !== "idle") return;
+  state = "waiting";
+  box.innerText = "等待变色";
+  box.style.background = "#b9b9b9";
+  const delay = 1000 + Math.random() * 2000;
+  reactionTimer = setTimeout(()=>{
+    state = "go";
+    box.innerText = "点击！";
+    box.style.background = "#45b870";
+    reactionStart = Date.now();
+  }, delay);
+}
+
+box.onclick = ()=>{
+  if(state === "idle") return;
+  if(state === "waiting"){
+    resetRound();
+    box.innerText = "太早了！重新开始";
+    box.style.background = "#e05c5c";
+    return;
+  }
+  if(state === "go"){
+    const t = Date.now() - reactionStart;
+    reactionRecords.push(t);
+    state = "idle";
+    box.innerText = `用时：${t} ms`;
+    countText.innerText = reactionRecords.length;
+    listText.innerText = reactionRecords.join(", ");
+    if(reactionRecords.length >= 5){
+      const avg = (reactionRecords.reduce((a,b)=>a+b,0)/5).toFixed(2);
+      avgText.innerText = avg;
+      resultBlock.style.display = "block";
+    }
+  }
+}
+document.getElementById("submitBtn").onclick = async ()=>{
+  const payload = {
+    access_key: "7f631bbf-2209-44ab-90c2-0105a8cf3006",
+    ...surveyData,
+    reactionList: reactionRecords,
+    reactionAvg: (reactionRecords.reduce((a,b)=>a+b,0)/5).toFixed(2)
+  }
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(payload)
+    })
+    const data = await res.json()
+    if(data.success){
+      alert("提交成功！")
+    }else{
+      alert("提交失败")
+    }
+  } catch {
+    alert("网络问题，提交失败，可以点复制保存数据")
+  }
+  goTo(6);
+}
+
+document.getElementById("copyBtn").onclick = ()=>{
+  const payload = {
+    ...surveyData,
+    reactionList: reactionRecords,
+    reactionAvg: (reactionRecords.reduce((a,b)=>a+b,0)/5).toFixed(2)
+  }
+  navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+  alert("结果已复制！");
+}
+</script>
+</body>
+</html>
+
