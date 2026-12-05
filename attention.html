@@ -16,6 +16,8 @@ body{background:#f9f7f3;color:#2b2b2b;padding:20px;max-width:760px;margin:0 auto
 .module-title{font-size:16px;font-weight:600;margin-bottom:16px;color:#447c6a;}
 .question{margin-bottom:20px;}
 .question p{margin-bottom:10px;font-weight:500;line-height:1.5;}
+.question.missing p{color:#c0392b;}
+.question.missing .option-group{box-shadow:0 0 0 2px #f1c6c6;border-radius:12px;}
 .option-group{display:flex;gap:8px;flex-wrap:wrap;}
 .option{padding:10px 16px;border:1px solid #d8d6d0;border-radius:10px;cursor:pointer;user-select:none;background:#faf9f7;transition:0.15s;}
 .option:hover{background:#f0ede7;}
@@ -304,6 +306,8 @@ let reactionRecords = [];
 let reactionTimer = null;
 let state = "idle"; // idle / waiting / go
 const steps = ["m1","m2","m3","m4","relaxPage","testStep","finishStep"];
+const TOTAL_QUESTIONS = 22;
+const TOTAL_ROUNDS = 5;
 let currentStepIndex = 0;
 
 function goTo(index){
@@ -311,12 +315,12 @@ function goTo(index){
   document.getElementById(steps[index]).classList.add("active");
   currentStepIndex = index;
   updateProgress();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function updateProgress(){
   const filled = Object.keys(surveyData).length;
-  const total = 22;
-  const pct = Math.min(100, filled / total * 100);
+  const pct = Math.min(100, filled / TOTAL_QUESTIONS * 100);
   document.getElementById("progressBar").style.width = pct + "%";
 }
 
@@ -326,6 +330,7 @@ document.querySelectorAll(".option").forEach(opt=>{
     const key = qWrap.dataset.q;
     qWrap.querySelectorAll(".option").forEach(o=>o.classList.remove("selected"));
     opt.classList.add("selected");
+    qWrap.classList.remove("missing");
     surveyData[key] = opt.dataset.val;
     checkSubmitEnable();
     updateProgress();
@@ -333,24 +338,38 @@ document.querySelectorAll(".option").forEach(opt=>{
 })
 
 const slider = document.getElementById("stressSlider");
+// 滑杆在任何操作前就显示 5，所以把 5 当作已答，避免第 8 题永远算「未答」。
+surveyData.stress = slider.value;
 slider.oninput = ()=>{
   surveyData.stress = slider.value;
   document.getElementById("stressValue").innerText = slider.value;
+  document.querySelector('[data-q="stress"]').classList.remove("missing");
   updateProgress();
 }
 
 function checkSubmitEnable(){
   const submitBtn = document.getElementById("submitBtn");
-  submitBtn.disabled = !(surveyData.interfere && surveyData.perform);
+  submitBtn.disabled = !(surveyData.interfere && surveyData.perform) || reactionRecords.length < TOTAL_ROUNDS;
 }
 
-document.getElementById("toM2").onclick = ()=>goTo(1);
+// 当前这一步的题目全部答完才允许前进，避免半张表进数据集。
+function validateStep(stepId){
+  const stepEl = document.getElementById(stepId);
+  const questions = Array.from(stepEl.querySelectorAll(".question"));
+  const missing = questions.filter(q=>!surveyData[q.dataset.q]);
+  questions.forEach(q=>q.classList.toggle("missing", missing.includes(q)));
+  if(missing.length === 0) return true;
+  missing[0].scrollIntoView({behavior:"smooth", block:"center"});
+  return false;
+}
+
+document.getElementById("toM2").onclick = ()=>{ if(validateStep("m1")) goTo(1); };
 document.getElementById("backM1").onclick = ()=>goTo(0);
-document.getElementById("toM3").onclick = ()=>goTo(2);
+document.getElementById("toM3").onclick = ()=>{ if(validateStep("m2")) goTo(2); };
 document.getElementById("backM2").onclick = ()=>goTo(1);
-document.getElementById("toM4").onclick = ()=>goTo(3);
+document.getElementById("toM4").onclick = ()=>{ if(validateStep("m3")) goTo(3); };
 document.getElementById("backM3").onclick = ()=>goTo(2);
-document.getElementById("toRelax").onclick = ()=>goTo(4);
+document.getElementById("toRelax").onclick = ()=>{ if(validateStep("m4")) goTo(4); };
 document.getElementById("backM4").onclick = ()=>goTo(3);
 document.getElementById("toTest").onclick = ()=>goTo(5);
 
@@ -362,13 +381,26 @@ const resultBlock = document.getElementById("resultBlock");
 const avgText = document.getElementById("avgText");
 let reactionStart = 0;
 
+function averageOf(list){
+  if(list.length === 0) return "";
+  return (list.reduce((a,b)=>a+b,0) / list.length).toFixed(2);
+}
+
+function buildPayload(){
+  return {
+    ...surveyData,
+    reactionList: reactionRecords.slice(),
+    reactionAvg: averageOf(reactionRecords)
+  };
+}
+
 function resetRound(){
   clearTimeout(reactionTimer);
   state = "idle";
 }
 
 startBtn.onclick = ()=>{
-  if(state !== "idle") return;
+  if(state !== "idle" || reactionRecords.length >= TOTAL_ROUNDS) return;
   state = "waiting";
   box.innerText = "等待变色";
   box.style.background = "#b9b9b9";
@@ -377,7 +409,7 @@ startBtn.onclick = ()=>{
     state = "go";
     box.innerText = "点击！";
     box.style.background = "#45b870";
-    reactionStart = Date.now();
+    reactionStart = performance.now();
   }, delay);
 }
 
@@ -390,25 +422,27 @@ box.onclick = ()=>{
     return;
   }
   if(state === "go"){
-    const t = Date.now() - reactionStart;
+    if(reactionRecords.length >= TOTAL_ROUNDS) return; // 绝不记录第 6 轮
+    const t = Math.round(performance.now() - reactionStart);
     reactionRecords.push(t);
     state = "idle";
     box.innerText = `用时：${t} ms`;
     countText.innerText = reactionRecords.length;
     listText.innerText = reactionRecords.join(", ");
-    if(reactionRecords.length >= 5){
-      const avg = (reactionRecords.reduce((a,b)=>a+b,0)/5).toFixed(2);
-      avgText.innerText = avg;
+    if(reactionRecords.length >= TOTAL_ROUNDS){
+      avgText.innerText = averageOf(reactionRecords);
       resultBlock.style.display = "block";
+      startBtn.disabled = true;
+      startBtn.innerText = "已完成 5 轮";
     }
+    checkSubmitEnable();
   }
 }
 document.getElementById("submitBtn").onclick = async ()=>{
+  if(reactionRecords.length < TOTAL_ROUNDS) return;
   const payload = {
     access_key: "7f631bbf-2209-44ab-90c2-0105a8cf3006",
-    ...surveyData,
-    reactionList: reactionRecords,
-    reactionAvg: (reactionRecords.reduce((a,b)=>a+b,0)/5).toFixed(2)
+    ...buildPayload()
   }
   try {
     const res = await fetch("https://api.web3forms.com/submit", {
@@ -417,25 +451,22 @@ document.getElementById("submitBtn").onclick = async ()=>{
       body: JSON.stringify(payload)
     })
     const data = await res.json()
-    if(data.success){
-      alert("提交成功！")
-    }else{
-      alert("提交失败")
+    if(!res.ok || !data.success){
+      throw new Error(data.message || ("HTTP " + res.status))
     }
-  } catch {
-    alert("网络问题，提交失败，可以点复制保存数据")
+    goTo(6);
+  } catch (err) {
+    alert("提交失败：" + err.message + "\n\n数据仍在本页，可以点「复制结果」保存，或稍后重试。")
   }
-  goTo(6);
 }
 
-document.getElementById("copyBtn").onclick = ()=>{
-  const payload = {
-    ...surveyData,
-    reactionList: reactionRecords,
-    reactionAvg: (reactionRecords.reduce((a,b)=>a+b,0)/5).toFixed(2)
+document.getElementById("copyBtn").onclick = async ()=>{
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(buildPayload(), null, 2));
+    alert("结果已复制！");
+  } catch(err){
+    alert("复制失败：" + err.message + "\n请手动复制页面上的数据。");
   }
-  navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
-  alert("结果已复制！");
 }
 </script>
 </body>
