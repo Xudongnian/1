@@ -1,0 +1,10 @@
+{
+  "name": "attention-study-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "注意力与状态研究 v2 — static, no-build survey",
+  "scripts": {
+    "test": "node --test --test-isolation=none tests"
+  }
+}

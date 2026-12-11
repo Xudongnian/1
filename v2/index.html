@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6f2e9">
+<meta name="description" content="注意力与状态研究：匿名问卷与 5 轮反应测试，约 6 分钟。">
+<title>注意力与状态研究</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231f5b49'/%3E%3Ccircle cx='20' cy='20' r='11' fill='none' stroke='%23a8dcc7' stroke-width='2'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%23a8dcc7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div class="ambient" aria-hidden="true"></div>
+
+<div class="debug-banner" id="debugBanner" hidden>调试模式 · 不会真正提交数据</div>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor">
+          <circle cx="20" cy="20" r="16.5" stroke-width="1.2" opacity=".35"/>
+          <circle cx="20" cy="20" r="10.5" stroke-width="1.4" opacity=".7"/>
+          <circle cx="20" cy="20" r="4" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <strong>注意力与状态研究</strong>
+        <span>Focus &amp; State Study</span>
+      </span>
+    </div>
+    <div class="topbar__meta">
+      <span class="pill pill--soft"><span class="dot"></span>匿名</span>
+      <span class="pill">约 6 分钟</span>
+      <span class="save-state" id="saveState" aria-live="polite">仅保存在本机</span>
+    </div>
+  </div>
+</header>
+
+<main class="shell" id="main">
+  <aside class="rail" aria-label="填写进度">
+    <div class="rail__progress">
+      <div class="ring" id="progressRing" role="img" aria-label="问卷完成度 0%">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring__track" cx="60" cy="60" r="52"/>
+          <circle class="ring__value" id="ringValue" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="ring__label">
+          <strong id="ringPercent">0</strong><span>%</span>
+        </div>
+      </div>
+      <div class="rail__counts">
+        <p class="rail__eyebrow">问卷完成度</p>
+        <p class="rail__count"><strong id="answeredCount">0</strong> / <span id="totalCount">22</span> 题</p>
+        <p class="rail__sub" id="roundSummary">反应测试 0 / 5 轮</p>
+      </div>
+    </div>
+
+    <ol class="steps" id="steps"></ol>
+
+    <div class="rail__note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M12 3 5 6v5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z"/>
+        <path d="m9.5 12 1.8 1.8 3.4-3.6"/>
+      </svg>
+      <p>答案会实时保存在这台设备的浏览器里。关掉页面，回来还能接着填。</p>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <div id="live" class="sr-only" aria-live="polite"></div>
+
+    <!-- ============ 知情同意 ============ -->
+    <section class="screen" id="screen-consent" data-screen="consent">
+      <div class="consent-grid">
+        <div class="consent-copy">
+          <p class="eyebrow">FOCUS &amp; STATE · 2026</p>
+          <h1 class="display" tabindex="-1">花几分钟，<br>记录此刻的注意力。</h1>
+          <p class="lead">一份关于学习环境、学业压力与即时反应的匿名问卷。没有标准答案，按第一感觉作答就好。</p>
+
+          <div class="facts">
+            <div class="fact">
+              <span class="fact__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+              </span>
+              <div><strong>22 道题 + 5 轮反应测试</strong><span>约 6 分钟，可以分次完成</span></div>
+            </div>
+            <div class="fact">
+              <span class="fact__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 5 6v5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z"/></svg>
+              </span>
+              <div><strong>完全匿名</strong><span>不收集姓名、电话或账号</span></div>
+            </div>
+            <div class="fact">
+              <span class="fact__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg>
+              </span>
+              <div><strong>仅用于研究分析</strong><span>汇总后使用，不单独公开</span></div>
+            </div>
+          </div>
+
+          <div class="consent-box">
+            <label class="check">
+              <input type="checkbox" id="consentCheck">
+              <span class="check__box" aria-hidden="true"></span>
+              <span class="check__text">我已阅读并同意参与。我了解这是匿名问卷，可以随时关闭页面退出；如果我未满 18 岁，已在家长或老师的知情下参与。</span>
+            </label>
+            <details class="privacy">
+              <summary>研究说明与数据用途</summary>
+              <div class="privacy__body">
+                <p>本问卷用于了解学习环境、学业压力与即时反应之间的关系。所有题目不涉及姓名、联系方式等可直接识别身份的信息。</p>
+                <p>答案仅用于整体统计分析，不会单独公开，也不会用于任何商业用途。提交后数据会通过 web3forms 发送到研究者的邮箱。</p>
+                <p>参与完全自愿。你可以在任何一步关闭页面退出，已填写的内容只保存在本机浏览器中，不会自动上传。</p>
+                <p id="contactLine" hidden>如有疑问，请联系：<span id="contactText"></span></p>
+              </div>
+            </details>
+          </div>
+
+          <div class="consent-actions">
+            <button class="btn btn--primary" id="startSurvey" type="button" disabled>开始问卷 <span aria-hidden="true">→</span></button>
+            <button class="btn btn--ghost" id="restartDraft" type="button" hidden>重新开始</button>
+            <span class="consent-hint" id="consentHint">勾选上方同意后即可开始</span>
+          </div>
+
+          <div class="resume-banner" id="resumeBanner" hidden>
+            <span class="resume-banner__dot" aria-hidden="true"></span>
+            <p id="resumeText">检测到上次未完成的填写，已为你恢复。</p>
+          </div>
+        </div>
+
+        <div class="consent-art" aria-hidden="true">
+          <div class="orbit">
+            <span class="orbit__ring orbit__ring--a"></span>
+            <span class="orbit__ring orbit__ring--b"></span>
+            <span class="orbit__ring orbit__ring--c"></span>
+            <span class="orbit__chip orbit__chip--a">22 题</span>
+            <span class="orbit__chip orbit__chip--b">5 轮</span>
+            <span class="orbit__chip orbit__chip--c">≈ 6 min</span>
+            <span class="orbit__chip orbit__chip--d">匿名</span>
+            <span class="orbit__core"><strong>6</strong><small>min</small></span>
+            <span class="orbit__label">AT<span>·</span>TENTION</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 问卷 ============ -->
+    <section class="screen" id="screen-survey" data-screen="survey" hidden>
+      <header class="screen-head">
+        <p class="eyebrow" id="surveyEyebrow">PART 01 · 基础信息</p>
+        <h1 class="display display--sm" id="surveyTitle" tabindex="-1">先认识一下你</h1>
+        <p class="lead" id="surveyIntro">这 5 个问题只用于分组分析，不会用于识别个人。</p>
+        <div class="screen-meta">
+          <span id="surveyProgressText">第 1 / 4 部分</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span id="sectionState">0 / 5 已答</span>
+        </div>
+      </header>
+
+      <form id="surveyForm" novalidate>
+        <div id="surveySections"></div>
+      </form>
+
+      <nav class="nav-bar" aria-label="问卷导航">
+        <button class="btn btn--ghost" id="surveyBack" type="button">← 上一步</button>
+        <div class="nav-bar__right">
+          <span class="nav-hint" id="surveyHint"></span>
+          <button class="btn btn--primary" id="surveyNext" type="button">下一步 →</button>
+        </div>
+      </nav>
+    </section>
+
+    <!-- ============ 检查答案 ============ -->
+    <section class="screen" id="screen-review" data-screen="review" hidden>
+      <header class="screen-head">
+        <p class="eyebrow">CHECKPOINT</p>
+        <h1 class="display display--sm" tabindex="-1">最后检查一遍</h1>
+        <p class="lead">提交后不能修改。确认无误后，进入 5 轮反应测试。</p>
+      </header>
+
+      <div class="review-list" id="reviewList"></div>
+      <div class="notice" id="reviewNotice" hidden></div>
+
+      <nav class="nav-bar" aria-label="检查页导航">
+        <button class="btn btn--ghost" id="reviewBack" type="button">← 继续修改</button>
+        <div class="nav-bar__right">
+          <span class="nav-hint" id="reviewHint"></span>
+          <button class="btn btn--primary" id="reviewNext" type="button">确认，进入反应测试 →</button>
+        </div>
+      </nav>
+    </section>
+
+    <!-- ============ 准备 ============ -->
+    <section class="screen" id="screen-prepare" data-screen="prepare" hidden>
+      <header class="screen-head">
+        <p class="eyebrow">READY</p>
+        <h1 class="display display--sm" tabindex="-1">先让眼睛和手都准备好</h1>
+        <p class="lead">接下来是 5 轮反应测试。每轮屏幕会先变暗，再突然变绿；变绿后尽快点击。</p>
+      </header>
+
+      <div class="prepare-grid">
+        <div class="breath-card">
+          <div class="breath" aria-hidden="true"><span></span></div>
+          <p class="breath-card__title">跟着圆圈呼吸 3 次</p>
+          <p class="breath-card__sub">吸气 4 秒，呼气 6 秒。放松一点，反应会更快。</p>
+        </div>
+        <ol class="instructions">
+          <li><span class="instructions__num">01</span><div><strong>不要提前按</strong><p>等待时点击算抢跑，本轮会作废。</p></div></li>
+          <li><span class="instructions__num">02</span><div><strong>变绿再点</strong><p>看到绿色立刻点击色块，或按空格。</p></div></li>
+          <li><span class="instructions__num">03</span><div><strong>每轮最多 3 秒</strong><p>超时会作废，重新开始这一轮即可。</p></div></li>
+        </ol>
+      </div>
+
+      <div class="practice-card">
+        <div>
+          <p class="practice-card__eyebrow">PRACTICE</p>
+          <p class="practice-card__status" id="practiceStatus">先用一轮练习熟悉节奏，不计入成绩。</p>
+        </div>
+        <div class="practice-card__actions">
+          <button class="btn btn--primary" id="practiceBtn" type="button">开始练习 →</button>
+          <button class="btn btn--ghost btn--sm" id="skipPractice" type="button">跳过练习</button>
+        </div>
+      </div>
+
+      <nav class="nav-bar" aria-label="准备页导航">
+        <button class="btn btn--ghost" id="prepareBack" type="button">← 返回检查</button>
+        <span class="nav-hint">练习和正式测试都在下一步进行</span>
+      </nav>
+    </section>
+
+    <!-- ============ 反应测试 ============ -->
+    <section class="screen" id="screen-test" data-screen="test" hidden>
+      <div class="test-top">
+        <div>
+          <p class="eyebrow">REACTION TEST</p>
+          <h1 class="display display--sm" tabindex="-1">看到绿色，立刻点击</h1>
+        </div>
+        <div class="test-top__side">
+          <span class="round-mode" id="roundMode">正式测试</span>
+          <div class="round-dots" id="roundDots" aria-label="轮次进度"></div>
+          <button class="btn btn--ghost btn--sm" id="exitTest" type="button">退出</button>
+        </div>
+      </div>
+
+      <div class="stage" id="stage" data-phase="idle" role="button" tabindex="0" aria-label="反应测试区域，变绿后点击">
+        <span class="stage__ring stage__ring--a" aria-hidden="true"></span>
+        <span class="stage__ring stage__ring--b" aria-hidden="true"></span>
+        <p class="stage__hint" id="stageHint">准备好后，点击下方按钮开始</p>
+        <p class="stage__main" id="stageMain">—</p>
+        <p class="stage__sub" id="stageSub">等待变绿，不要提前按</p>
+      </div>
+
+      <div class="test-controls">
+        <button class="btn btn--primary btn--lg" id="testPrimary" type="button">开始第 1 轮</button>
+        <button class="btn btn--ghost" id="testCancel" type="button" hidden>作废本轮</button>
+      </div>
+      <p class="test-note">变绿后再点；等待时点击算抢跑。也可以按空格或回车。</p>
+
+      <div class="test-stats" id="testStats" hidden></div>
+    </section>
+
+    <!-- ============ 结果与提交 ============ -->
+    <section class="screen" id="screen-results" data-screen="results" hidden>
+      <header class="screen-head">
+        <p class="eyebrow">RESULT</p>
+        <h1 class="display display--sm" tabindex="-1">你的反应表现</h1>
+        <p class="lead">下面是 5 轮有效结果。回答最后两个问题后，就可以提交了。</p>
+      </header>
+
+      <div class="result-hero">
+        <div class="result-big">
+          <span class="result-big__label">平均反应</span>
+          <span class="result-big__value"><span id="avgBig">—</span><small>ms</small></span>
+          <span class="result-big__sub" id="avgSub">5 轮平均值</span>
+        </div>
+        <div class="stat-card"><span>中位数</span><strong id="medianVal">—</strong><small>ms</small></div>
+        <div class="stat-card"><span>最快</span><strong id="bestVal">—</strong><small>ms</small></div>
+        <div class="stat-card"><span>最慢</span><strong id="worstVal">—</strong><small>ms</small></div>
+        <div class="stat-card"><span>标准差</span><strong id="sdVal">—</strong><small>ms</small></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card__head">
+          <p>5 轮分布</p>
+          <span id="chartNote">越短越快</span>
+        </div>
+        <div class="chart" id="chart" aria-label="五轮反应时间柱状图"></div>
+      </div>
+
+      <div class="outlier-note" id="outlierNote" hidden></div>
+
+      <section class="post-section" aria-labelledby="postTitle">
+        <div class="post-section__head">
+          <p class="eyebrow">LAST TWO</p>
+          <h2 id="postTitle">最后两个小问题</h2>
+          <p>帮助研究者理解这次测试的情境。</p>
+        </div>
+        <div id="postQuestions"></div>
+      </section>
+
+      <div class="submit-card">
+        <div class="submit-card__copy">
+          <p class="submit-card__title">确认提交</p>
+          <p class="submit-card__sub" id="submitStatus" role="status">数据会发送给研究者，提交后不能修改。</p>
+        </div>
+        <div class="submit-card__actions">
+          <button class="btn btn--primary" id="submitBtn" type="button" disabled>提交全部数据</button>
+          <button class="btn btn--ghost btn--sm" id="copyBtn" type="button">复制结果</button>
+          <button class="btn btn--ghost btn--sm" id="downloadBtn" type="button">下载 JSON</button>
+        </div>
+      </div>
+
+      <pre class="payload-preview" id="payloadPreview" hidden></pre>
+    </section>
+
+    <!-- ============ 完成 ============ -->
+    <section class="screen" id="screen-done" data-screen="done" hidden>
+      <div class="done-card">
+        <div class="done-check" aria-hidden="true">
+          <svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="3">
+            <circle cx="26" cy="26" r="23"/>
+            <path d="m15 27 7 7 15-16"/>
+          </svg>
+        </div>
+        <p class="eyebrow">SUBMITTED</p>
+        <h1 class="display display--sm" tabindex="-1">已经收到，谢谢你。</h1>
+        <p class="lead">你的数据已发送给研究者。这个页面可以关闭了。</p>
+        <div class="done-meta">
+          <span>编号 <code id="doneSession">—</code></span>
+          <span id="doneTime"></span>
+        </div>
+        <div class="done-actions">
+          <button class="btn btn--ghost btn--sm" id="doneCopy" type="button">复制结果</button>
+          <button class="btn btn--ghost btn--sm" id="doneDownload" type="button">下载 JSON</button>
+          <button class="btn btn--ghost btn--sm" id="restartBtn" type="button">重新填写</button>
+        </div>
+        <p class="done-note" id="doneNote"></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">这份问卷需要 JavaScript 才能运行。请在浏览器设置中打开 JavaScript 后刷新页面。</div>
+</noscript>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

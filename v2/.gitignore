@@ -1,0 +1,5 @@
+# Local visual-QA screenshots and the temporary CDP driver.
+.preview/
+
+# In case tests are ever run with npm tooling.
+node_modules/
